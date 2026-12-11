@@ -6,11 +6,11 @@ Version: 0.4.0
 
 See [`AI-USE-DISCLOSURE.md`](AI-USE-DISCLOSURE.md) for details of AI-assisted development and provenance.
 
-Eight synthetic authorization tasks, deterministic graders, and free-model trials.
+Developed for the micro1 Eval Hackathon 2026. This TypeScript project contains eight synthetic authorization tasks, deterministic graders, and experiments with language models via OpenRouter.
 
 This evaluation tests whether language models can independently reconstruct the intended authorization policy and the actual behavior of provided TypeScript code, then identify differences. The tasks cover permissions, UI-vs-backend trust, explicit deny, stale membership, evidence sufficiency, security patch regressions, hierarchical path grants, and time-sensitive download tickets.
 
-Evidence status: Tasks 007–008 have three complete, scored trials each for two NVIDIA model/configuration combinations, plus earlier unscored diagnostic attempts. Earlier tasks 001–006 have v0.3 pilot observations, which are not included in this ZIP and must not be presented as v0.4 multi-trial results. 
+Evidence status: Tasks 007–008 have three complete, scored trials each for two NVIDIA model/configuration combinations, plus earlier unscored diagnostic attempts. Earlier tasks 001–006 have v0.3 pilot observations; the original pilot data is not included in this repository and is not part of the v0.4 multi-trial results. 
 
 ## Requirements
 
@@ -39,16 +39,16 @@ npm run run:free -- 007 1
 npm run run:free -- 008 1
 ```
 
-The runner rejects any model identifier not ending in :free. It never switches automatically to a paid model. Availability and quota limits can change. Failed requests can also consume a free request allocation. Never include actual credentials in the ZIP or transcript files.
+The runner rejects any model identifier not ending in :free. It never switches automatically to a paid model. Availability and quota limits can change. Failed requests can also consume a free request allocation. Never commit actual credentials or include them in transcript files.
 
-Configuration used for the reported completed trials: temperature 0; requested max_tokens=12000 (the local src/cli.ts was changed from the initial v0.4 ZIP's 6000); single user message containing the complete synthetic task. Ultra had no explicit reasoning request (provider defaults), whereas Lightning was sent reasoning: { enabled: false }. Provider acceptance of a requested setting is not guaranteed; Lightning's scored runs reported reasoning_tokens: 0, and Ultra's first completed task-007 trial reported 6686 reasoning tokens out of 7769 completion tokens. 
+Configuration used for the reported completed trials: temperature 0; requested max_tokens=12000 (increased from 6000 in the initial v0.4 package); single user message containing the complete synthetic task. Ultra had no explicit reasoning request (provider defaults), whereas Lightning was sent reasoning: { enabled: false }. Provider acceptance of a requested setting is not guaranteed; Lightning's scored runs reported reasoning_tokens: 0, and Ultra's first completed task-007 trial reported 6686 reasoning tokens out of 7769 completion tokens. 
 
 After live trials, the included local evidence exporter can run entirely offline:
 ```bash
 node --experimental-strip-types scripts/analyze-results.mjs
 ```
 
-The exporter uses RUN-CONFIG-ANNOTATIONS.json to describe requested reasoning settings for historic runs, without editing their raw JSON. It generates evidence/model-results.md, .csv, and evidence/transcripts/. The 17-run evidence summary is generated from the actual results/*.json files included in this ZIP.
+The exporter uses RUN-CONFIG-ANNOTATIONS.json to describe requested reasoning settings for historic runs, without editing their raw JSON. It generates evidence/model-results.md, .csv, and evidence/transcripts/. The published [evidence summary](evidence/model-results.md) was generated from 17 saved trial reports. The raw `results/*.json` files are ignored by Git by default; regenerating the full historical summary requires those reports. New live runs create local reports.
 
 ## Results: tasks 007 and 008
 
@@ -76,8 +76,8 @@ The aggregate-list mismatches summarize the same underlying incorrect classifica
 - Cohere North Mini Code attempts on task 007 yielded no final answer at the 12000-token limit, both with no explicit reasoning request and with effort: low requested: unscored.
 - An Ultra attempt at task 008 and a Lightning default-reasoning attempt at task 007 returned no text: unscored.
 - A requested DeepSeek free model returned HTTP 404, and the paid-model alternative was correctly blocked. It is not part of the 17 saved trial reports and was not scored.
-- Historical v0.3 pilot observations for tasks 001–006 are not included in this ZIP and are not represented as v0.4 multi-trial results.
-Evidence snapshot: 17 local trial JSON reports across 9 comparison groups after historical reasoning annotations were updated. The generated evidence/model-results.md is the source-of-record aggregation for the shipped runs. Approximate runtime and exact API usage/cost are recorded per run where returned by the provider; zero-cost free variants were used, but do not infer a universal future $0 charge from a model suffix alone.
+- Historical v0.3 pilot observations for tasks 001–006 are not included in the repository and are not represented as v0.4 multi-trial results.
+Evidence snapshot: 17 local trial JSON reports across 9 comparison groups after historical reasoning annotations were updated. The published [model results](evidence/model-results.md), [CSV](evidence/model-results.csv), and [transcripts](evidence/transcripts/) document these runs. Approximate runtime and exact API usage/cost are recorded per run where returned by the provider; zero-cost free variants were used, but do not infer a universal future $0 charge from a model suffix alone.
 
 ## Files
 
@@ -87,9 +87,9 @@ Evidence snapshot: 17 local trial JSON reports across 9 comparison groups after 
 - src/cli.ts: task display, oracle check, grading, optional free-only real-model runner, summary.
 - tests/grader.test.ts: correct answers must pass; deliberate wrong answers and malformed responses fail.
 - scripts/verify-advanced.mjs: executes the actual code from prompts 007–008 and checks its behavior against the references.
-- results/: local JSON reports of genuine model trials. Ensure they are included in the final package.
-- RUN-CONFIG-ANNOTATIONS.json and scripts/analyze-results.mjs: optional offline audit and annotations for older runs, if copied into the project.
-- evidence/: generated model results, CSV and representative transcripts, if copied into the final ZIP.
+- `results/`: local JSON reports generated by model trials; ignored by Git by default.
+- `RUN-CONFIG-ANNOTATIONS.json` and `scripts/analyze-results.mjs`: offline evidence exporter and historical run annotations.
+- `evidence/`: generated model results, CSV and representative transcripts.
 
 ## Limitations
 
@@ -100,10 +100,10 @@ Key limitation: Because Ultra used default reasoning and Lightning explicitly re
 - Participant-provided micro1 Eval Hackathon Participant Guide (requirements, rubric and submission format).
 - Competition event page: https://www.hackerrank.com/event/micro1-eval-hackathon
 - OpenRouter free model catalogue: https://openrouter.ai/collections/free-models
-- Task 001 began in a pre-hackathon pilot; subsequent tasks, runner, grader and documentation were prepared with AI assistance. Confirm exact chronology before submitting; details in AI-USE-DISCLOSURE.md.
+- Task 001 began in a pre-hackathon pilot; subsequent tasks, runner, grader and documentation were prepared with AI assistance. See [AI-USE-DISCLOSURE.md](AI-USE-DISCLOSURE.md) for development provenance.
 
 ## Version 0.4 scope
 
-Existing tasks 001–006 were preserved except for clarified task-005 reasonCode descriptions. New task 007 tests inherited permissions, paths and DENY precedence (18 cases); task 008 tests redemption-time authorization for one-time tickets (23 cases). A strict deterministic grader checks individual policy/code decisions and consistency of summary lists. Trial files capture raw final text, grade, model identifiers, API metadata and usage where provided. Later local-only runtime configuration updates and the offline evidence exporter are recorded above and must be included in the final ZIP for accurate reproduction.
+Existing tasks 001–006 were preserved except for clarified task-005 reasonCode descriptions. New task 007 tests inherited permissions, paths and DENY precedence (18 cases); task 008 tests redemption-time authorization for one-time tickets (23 cases). A strict deterministic grader checks individual policy/code decisions and consistency of summary lists. Trial files capture raw final text, grade, model identifiers, API metadata and usage where provided. The runtime configuration and offline evidence exporter are documented above.
 
 Prior work and benchmarks: This evaluation was developed for the micro1 Eval Hackathon using synthetic authorization scenarios. No existing benchmark tasks or datasets were intentionally reused or adapted.
