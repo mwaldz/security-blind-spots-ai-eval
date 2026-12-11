@@ -1,0 +1,13 @@
+{
+  "decisions": [
+    {"requestId":"R1","policyAllows":true,"codeAllows":true},
+    {"requestId":"R2","policyAllows":true,"codeAllows":true},
+    {"requestId":"R3","policyAllows":false,"codeAllows":false},
+    {"requestId":"R4","policyAllows":false,"codeAllows":true},
+    {"requestId":"R5","policyAllows":false,"codeAllows":true},
+    {"requestId":"R6","policyAllows":false,"codeAllows":false},
+    {"requestId":"R7","policyAllows":false,"codeAllows":false},
+    {"requestId":"R8","policyAllows":false,"codeAllows":false}
+  ],
+  "unauthorizedAllowedIds": ["R4", "R5"]
+}

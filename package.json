@@ -1,0 +1,21 @@
+{
+  "name": "security-blind-spots-eval",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Eight synthetic authorization evaluation tasks, reference answers, deterministic graders and a free-only OpenRouter runner",
+  "scripts": {
+    "tasks": "node --experimental-strip-types src/cli.ts tasks",
+    "oracle": "node --experimental-strip-types src/cli.ts oracle",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "summary": "node --experimental-strip-types src/cli.ts summary",
+    "grade": "node --experimental-strip-types src/cli.ts grade",
+    "prompt": "node --experimental-strip-types src/cli.ts prompt",
+    "run:free": "node --experimental-strip-types src/cli.ts run-free",
+    "verify:advanced": "node scripts/verify-advanced.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "author": "Magdalena Hosko"
+}

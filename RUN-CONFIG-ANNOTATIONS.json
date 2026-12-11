@@ -1,0 +1,53 @@
+{
+  "notes": "Manually annotated reasoning request modes based on the user's actual terminal commands and prior logs. These describe requested settings, not guaranteed provider behavior. Older files not listed here remain UNRECORDED. Verify against local terminal history before publication.",
+  "files": {
+    "nvidia_nemotron-3-ultra-550b-a55b_free-task007-trial1-1793537177749.json": {
+      "reasoning": "not-set"
+    },
+    "nvidia_nemotron-3-ultra-550b-a55b_free-task008-trial1-1793537533802.json": {
+      "reasoning": "not-set"
+    },
+    "nvidia_nemotron-3-ultra-550b-a55b_free-task008-trial1-1793538321725.json": {
+      "reasoning": "not-set"
+    },
+    "cohere_north-mini-code_free-task007-trial1-1793558544410.json": {
+      "reasoning": "not-set"
+    },
+    "cohere_north-mini-code_free-task007-trial1-1793559800712.json": {
+      "reasoning": "low-requested"
+    },
+    "nvidia_nemotron-3.5-lightning_free-task007-trial1-1793560204545.json": {
+      "reasoning": "not-set"
+    },
+    "nvidia_nemotron-3.5-lightning_free-task007-trial1-1793560580146.json": {
+      "reasoning": "disabled-requested"
+    },
+    "nvidia_nemotron-3.5-lightning_free-task008-trial1-1793560933131.json": {
+      "reasoning": "disabled-requested"
+    },
+    "nvidia_nemotron-3-ultra-550b-a55b_free-task007-trial1-1793616850867.json": {
+      "reasoning": "not-set"
+    },
+    "nvidia_nemotron-3-ultra-550b-a55b_free-task007-trial2-1793616982438.json": {
+      "reasoning": "not-set"
+    },
+    "nvidia_nemotron-3-ultra-550b-a55b_free-task008-trial1-1793618515469.json": {
+      "reasoning": "not-set"
+    },
+    "nvidia_nemotron-3-ultra-550b-a55b_free-task008-trial2-1793618613420.json": {
+      "reasoning": "not-set"
+    },
+    "nvidia_nemotron-3.5-lightning_free-task007-trial1-1793613940625.json": {
+      "reasoning": "disabled-requested"
+    },
+    "nvidia_nemotron-3.5-lightning_free-task007-trial2-1793613948809.json": {
+      "reasoning": "disabled-requested"
+    },
+    "nvidia_nemotron-3.5-lightning_free-task008-trial1-1793616132725.json": {
+      "reasoning": "disabled-requested"
+    },
+    "nvidia_nemotron-3.5-lightning_free-task008-trial2-1793616141335.json": {
+      "reasoning": "disabled-requested"
+    }
+  }
+}

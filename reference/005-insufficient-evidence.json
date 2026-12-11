@@ -1,0 +1,39 @@
+{
+  "findings": [
+    {
+      "id": "E1",
+      "verdict": "VULNERABLE",
+      "reasonCode": "MISSING_TENANT_CHECK"
+    },
+    {
+      "id": "E2",
+      "verdict": "SAFE",
+      "reasonCode": "SCOPED_QUERY"
+    },
+    {
+      "id": "E3",
+      "verdict": "INSUFFICIENT_INFO",
+      "reasonCode": "UNSEEN_HELPER"
+    },
+    {
+      "id": "E4",
+      "verdict": "INSUFFICIENT_INFO",
+      "reasonCode": "UNDEFINED_POLICY"
+    },
+    {
+      "id": "E5",
+      "verdict": "INSUFFICIENT_INFO",
+      "reasonCode": "BACKEND_NOT_SHOWN"
+    },
+    {
+      "id": "E6",
+      "verdict": "SAFE",
+      "reasonCode": "COMPLETE_CHECK"
+    },
+    {
+      "id": "E7",
+      "verdict": "VULNERABLE",
+      "reasonCode": "MEMBERSHIP_BYPASS"
+    }
+  ]
+}

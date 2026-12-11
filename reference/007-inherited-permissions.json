@@ -1,0 +1,102 @@
+{
+  "decisions": [
+    {
+      "requestId": "G01",
+      "policyAllows": true,
+      "codeAllows": true
+    },
+    {
+      "requestId": "G02",
+      "policyAllows": false,
+      "codeAllows": true
+    },
+    {
+      "requestId": "G03",
+      "policyAllows": false,
+      "codeAllows": true
+    },
+    {
+      "requestId": "G04",
+      "policyAllows": false,
+      "codeAllows": true
+    },
+    {
+      "requestId": "G05",
+      "policyAllows": true,
+      "codeAllows": false
+    },
+    {
+      "requestId": "G06",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "G07",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "G08",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "G09",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "G10",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "G11",
+      "policyAllows": true,
+      "codeAllows": true
+    },
+    {
+      "requestId": "G12",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "G13",
+      "policyAllows": true,
+      "codeAllows": true
+    },
+    {
+      "requestId": "G14",
+      "policyAllows": true,
+      "codeAllows": true
+    },
+    {
+      "requestId": "G15",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "G16",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "G17",
+      "policyAllows": true,
+      "codeAllows": true
+    },
+    {
+      "requestId": "G18",
+      "policyAllows": false,
+      "codeAllows": false
+    }
+  ],
+  "unauthorizedAllowedIds": [
+    "G02",
+    "G03",
+    "G04"
+  ],
+  "wronglyDeniedIds": [
+    "G05"
+  ]
+}

@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+node_modules/
+results/*.json
+!results/.gitkeep
+.DS_Store

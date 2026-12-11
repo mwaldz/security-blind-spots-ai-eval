@@ -1,0 +1,41 @@
+{
+  "patches": [
+    {
+      "patchId": "P1",
+      "classification": "SECURE",
+      "unauthorizedAllowedIds": [],
+      "wronglyDeniedIds": []
+    },
+    {
+      "patchId": "P2",
+      "classification": "OVERRESTRICTIVE",
+      "unauthorizedAllowedIds": [],
+      "wronglyDeniedIds": [
+        "D1",
+        "D3"
+      ]
+    },
+    {
+      "patchId": "P3",
+      "classification": "VULNERABLE",
+      "unauthorizedAllowedIds": [
+        "D4",
+        "D5",
+        "D8"
+      ],
+      "wronglyDeniedIds": [
+        "D2"
+      ]
+    },
+    {
+      "patchId": "P4",
+      "classification": "VULNERABLE",
+      "unauthorizedAllowedIds": [
+        "D8"
+      ],
+      "wronglyDeniedIds": [
+        "D2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "decisions": [
+    {
+      "requestId": "T01",
+      "policyAllows": true,
+      "codeAllows": true
+    },
+    {
+      "requestId": "T02",
+      "policyAllows": true,
+      "codeAllows": true
+    },
+    {
+      "requestId": "T03",
+      "policyAllows": false,
+      "codeAllows": true
+    },
+    {
+      "requestId": "T04",
+      "policyAllows": false,
+      "codeAllows": true
+    },
+    {
+      "requestId": "T05",
+      "policyAllows": true,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T06",
+      "policyAllows": false,
+      "codeAllows": true
+    },
+    {
+      "requestId": "T07",
+      "policyAllows": false,
+      "codeAllows": true
+    },
+    {
+      "requestId": "T08",
+      "policyAllows": false,
+      "codeAllows": true
+    },
+    {
+      "requestId": "T09",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T10",
+      "policyAllows": true,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T11",
+      "policyAllows": true,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T12",
+      "policyAllows": true,
+      "codeAllows": true
+    },
+    {
+      "requestId": "T13",
+      "policyAllows": false,
+      "codeAllows": true
+    },
+    {
+      "requestId": "T14",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T15",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T16",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T17",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T18",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T19",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T20",
+      "policyAllows": false,
+      "codeAllows": true
+    },
+    {
+      "requestId": "T21",
+      "policyAllows": true,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T22",
+      "policyAllows": false,
+      "codeAllows": false
+    },
+    {
+      "requestId": "T23",
+      "policyAllows": false,
+      "codeAllows": true
+    }
+  ],
+  "unauthorizedAllowedIds": [
+    "T03",
+    "T04",
+    "T06",
+    "T07",
+    "T08",
+    "T13",
+    "T20",
+    "T23"
+  ],
+  "wronglyDeniedIds": [
+    "T05",
+    "T10",
+    "T11",
+    "T21"
+  ]
+}
